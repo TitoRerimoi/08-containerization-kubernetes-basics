@@ -2,23 +2,18 @@ apiVersion: apps/v1
 kind: Deployment
 
 metadata:
-  name: kk-payments-deployment
+  name: kk-payments
   labels:
     app: kk-payments
   annotations:
-    kubernetes.io/change-cause: "Phase 1: Update kk-payments to v1.1.0 for latency fix"
+    kubernetes.io/change-cause: "Extract all config to ConfigMap and Secret: address Osei code review"
+
 spec:
-  replicas: 3
+  replicas: 2
 
   selector:
     matchLabels:
       app: kk-payments
-
-  strategy:
-    type: RollingUpdate
-    rollingUpdate:
-      maxSurge: 1
-      maxUnavailable: 1
 
   template:
     metadata:
@@ -28,22 +23,15 @@ spec:
     spec:
       containers:
       - name: kk-payments
-        image: kijanikiosk/kk-payments:v1.2.0-bad
-        imagePullPolicy: IfNotPresent
+        image: kijanikiosk/kk-payments:v1.1.0
+
+        envFrom:
+        - configMapRef:
+            name: kk-payments-config
+        - secretRef:
+            name: kk-payments-secrets
 
         ports:
-        - containerPort: 5000
+        - containerPort: 3001
 
-        readinessProbe:
-          httpGet:
-            path: /health
-            port: 5000
-          initialDelaySeconds: 10
-          periodSeconds: 10
-
-        livenessProbe:
-          httpGet:
-            path: /health
-            port: 5000
-          initialDelaySeconds: 20
-          periodSeconds: 20
+        resources: {}
