@@ -1,0 +1,87 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"labels":{"app":"kk-payments"},"name":"kk-payments-deployment","namespace":"default"},"spec":{"replicas":2,"selector":{"matchLabels":{"app":"kk-payments"}},"template":{"metadata":{"labels":{"app":"kk-payments"}},"spec":{"containers":[{"image":"kijanikiosk/kk-payments:1.0.0-41af4a9","imagePullPolicy":"IfNotPresent","livenessProbe":{"httpGet":{"path":"/health","port":5000},"initialDelaySeconds":20,"periodSeconds":20},"name":"kk-payments","ports":[{"containerPort":5000}],"readinessProbe":{"httpGet":{"path":"/health","port":5000},"initialDelaySeconds":10,"periodSeconds":10}}]}}}}
+  creationTimestamp: "2026-08-04T16:58:06Z"
+  generation: 1
+  labels:
+    app: kk-payments
+  name: kk-payments-deployment
+  namespace: default
+  resourceVersion: "7614"
+  uid: f4b09ab2-0bf8-4e11-be14-50b60f90e07f
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 2
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: kk-payments
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app: kk-payments
+    spec:
+      containers:
+      - image: kijanikiosk/kk-payments:1.0.0-41af4a9
+        imagePullPolicy: IfNotPresent
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /health
+            port: 5000
+            scheme: HTTP
+          initialDelaySeconds: 20
+          periodSeconds: 20
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: kk-payments
+        ports:
+        - containerPort: 5000
+          protocol: TCP
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /health
+            port: 5000
+            scheme: HTTP
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources: {}
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      terminationGracePeriodSeconds: 30
+status:
+  availableReplicas: 2
+  conditions:
+  - lastTransitionTime: "2026-08-04T16:58:06Z"
+    lastUpdateTime: "2026-08-04T17:00:20Z"
+    message: ReplicaSet "kk-payments-deployment-6cfcfd646c" has successfully progressed.
+    reason: NewReplicaSetAvailable
+    status: "True"
+    type: Progressing
+  - lastTransitionTime: "2026-08-06T07:08:05Z"
+    lastUpdateTime: "2026-08-06T07:08:05Z"
+    message: Deployment has minimum availability.
+    reason: MinimumReplicasAvailable
+    status: "True"
+    type: Available
+  observedGeneration: 1
+  readyReplicas: 2
+  replicas: 2
+  terminatingReplicas: 0
+  updatedReplicas: 2

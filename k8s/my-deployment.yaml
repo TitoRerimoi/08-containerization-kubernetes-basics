@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: dev14-deployment
+  name: dev14-deployment
+  namespace: dev14
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: dev14-deployment
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: dev14-deployment
+    spec:
+      containers:
+      - image: nginx
+        name: nginx
+        resources: {}
+status: {}
